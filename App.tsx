@@ -12,7 +12,11 @@ import { LifeSkillsView } from './components/LifeSkillsView';
 import { ScientificUnitView } from './components/ScientificUnitView';
 import { SocialUnitView } from './components/SocialUnitView';
 import { ArtUnitView } from './components/ArtUnitView';
-import { Database, Search, Monitor, Smartphone, Wifi, Binary, Cpu, CloudLightning, Globe, Sparkles, Zap, ChevronDown, MousePointer2, Home, GraduationCap } from 'lucide-react';
+import { DiverseResourcesView } from './components/DiverseResourcesView';
+import { ArabicWorldView } from './components/ArabicWorldView';
+import { FrenchLevelOneView } from './components/FrenchLevelOneView';
+import { MathMasterView } from './components/MathMasterView';
+import { Database, Search, Monitor, Smartphone, Wifi, Binary, Cpu, CloudLightning, Globe, Sparkles, Zap, ChevronDown, MousePointer2, Home, GraduationCap, Megaphone } from 'lucide-react';
 
 const App: React.FC = () => {
   const [selectedLevel, setSelectedLevel] = useState<LevelData | null>(null);
@@ -38,6 +42,15 @@ const App: React.FC = () => {
   };
 
   const handleResourceClick = (resource: ResourceData) => {
+    // Special case for Arabic World Level 1 (ID 201), French Level 1 (ID 131), Math Master (ID 141)
+    // AND NEW: Arabic Level 2 resources (IDs 202, 203, 204 etc where Subject is 2 and Level is 2)
+    if (resource.id === 201 || resource.id === 131 || resource.id === 141 || (resource.subjectId === 2 && resource.levelId === 2)) {
+       setSelectedResource(resource);
+       setSelectedModule(null);
+       window.scrollTo({ top: 0, behavior: 'smooth' });
+       return;
+    }
+
     // Check if there are modules defined for this resource
     const hasModules = BOOK_MODULES.some(m => m.resourceId === resource.id);
 
@@ -179,8 +192,53 @@ const App: React.FC = () => {
         {/* VIEW: Level Selection (Home) */}
         {!selectedLevel && !showTeacherSpace && (
           <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
+            
+            {/* News Ticker */}
+            <div className="w-full bg-slate-900/95 backdrop-blur-sm text-white p-1 rounded-2xl mb-8 flex items-center gap-4 overflow-hidden shadow-lg border border-slate-700/50 relative group mx-auto">
+                <div className="shrink-0 bg-cyan-600 pl-4 pr-3 py-1.5 rounded-xl text-xs font-bold z-10 shadow-sm flex items-center gap-2 absolute right-1 top-1 bottom-1">
+                    <Megaphone size={16} className="animate-bounce" />
+                    <span>آخر المستجدات</span>
+                </div>
+                
+                <div className="flex-1 overflow-hidden relative h-8 flex items-center mr-[130px] mask-gradient">
+                     <div className="animate-marquee whitespace-nowrap flex flex-row-reverse items-center gap-12 text-sm font-medium text-slate-200">
+                         {/* News Items */}
+                        <span className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-cyan-400 rounded-full"></span>تم إضافة موارد جديدة للمستوى الأول والثاني</span>
+                        <span className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-cyan-400 rounded-full"></span>تحديث شامل لقسم الرياضيات (احترف الرياضيات)</span>
+                        <span className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-cyan-400 rounded-full"></span>موارد "Le Français - Niveau 1" متوفرة الآن</span>
+                        <span className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-cyan-400 rounded-full"></span>فروض المرحلة الثالثة متاحة في فضاء الأستاذ</span>
+                        <span className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-cyan-400 rounded-full"></span>تم إضافة خطاطات ذهنية جديدة للمستويات العليا</span>
+                        
+                        {/* Duplicate for Loop */}
+                        <span className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-cyan-400 rounded-full"></span>تم إضافة موارد جديدة للمستوى الأول والثاني</span>
+                        <span className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-cyan-400 rounded-full"></span>تحديث شامل لقسم الرياضيات (احترف الرياضيات)</span>
+                        <span className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-cyan-400 rounded-full"></span>موارد "Le Français - Niveau 1" متوفرة الآن</span>
+                        <span className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-cyan-400 rounded-full"></span>فروض المرحلة الثالثة متاحة في فضاء الأستاذ</span>
+                        <span className="flex items-center gap-2"><span className="w-1.5 h-1.5 bg-cyan-400 rounded-full"></span>تم إضافة خطاطات ذهنية جديدة للمستويات العليا</span>
+                     </div>
+                </div>
+                
+                <style>{`
+                  @keyframes marquee {
+                    0% { transform: translateX(0); }
+                    100% { transform: translateX(-50%); } 
+                  }
+                  .animate-marquee {
+                    animation: marquee 35s linear infinite;
+                  }
+                  .group:hover .animate-marquee {
+                    animation-play-state: paused;
+                  }
+                  /* Fade mask for ticker */
+                  .mask-gradient {
+                    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+                    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+                  }
+                `}</style>
+            </div>
+
             {/* Hero Section - Image fills the frame */}
-            <div className="relative mb-16 mt-8 rounded-3xl bg-gradient-to-r from-slate-900 to-slate-800 overflow-hidden shadow-2xl perspective-1000">
+            <div className="relative mb-16 rounded-3xl bg-gradient-to-r from-slate-900 to-slate-800 overflow-hidden shadow-2xl perspective-1000">
               {/* Background Effects (Subtle) */}
               <div className="absolute top-0 right-0 w-64 h-64 bg-cyan-500/20 rounded-full blur-3xl transform translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
               <div className="absolute bottom-0 left-0 w-64 h-64 bg-blue-500/20 rounded-full blur-3xl transform -translate-x-1/2 translate-y-1/2 pointer-events-none"></div>
@@ -237,13 +295,19 @@ const App: React.FC = () => {
           />
         )}
 
-        {/* VIEW: Resources List (Books) */}
+        {/* VIEW: Resources List (Books) OR Custom Views */}
         {selectedLevel && selectedSubject && !selectedResource && !showTeacherSpace && (
            selectedSubject.id === 5 ? (
              <LifeSkillsView 
                 level={selectedLevel} 
                 onBack={handleBackToLevel} 
                 onBookSelect={(resource) => handleResourceClick(resource)}
+             />
+           ) : selectedSubject.id === 7 ? (
+             <DiverseResourcesView 
+                level={selectedLevel}
+                subject={selectedSubject}
+                onBack={handleBackToLevel}
              />
            ) : (
             <ResourceView 
@@ -257,11 +321,29 @@ const App: React.FC = () => {
 
         {/* VIEW: Book Content (Modules/Units) */}
         {selectedLevel && selectedSubject && selectedResource && !selectedModule && !showTeacherSpace && (
-          <BookView 
-            resource={selectedResource}
-            onBack={handleBackToResources}
-            onModuleSelect={handleModuleClick}
-          />
+           // Custom View for "Arabic World" (ID 201) and Arabic Level 2
+           (selectedResource.id === 201 || (selectedResource.subjectId === 2 && selectedResource.levelId === 2)) ? (
+             <ArabicWorldView 
+                resource={selectedResource}
+                onBack={handleBackToResources}
+             />
+           ) : selectedResource.id === 131 ? (
+             <FrenchLevelOneView
+                resource={selectedResource}
+                onBack={handleBackToResources}
+             />
+           ) : selectedResource.id === 141 ? (
+             <MathMasterView
+                resource={selectedResource}
+                onBack={handleBackToResources}
+             />
+           ) : (
+             <BookView 
+              resource={selectedResource}
+              onBack={handleBackToResources}
+              onModuleSelect={handleModuleClick}
+            />
+           )
         )}
 
         {/* VIEW: Module Content (Lessons) OR Special Views */}

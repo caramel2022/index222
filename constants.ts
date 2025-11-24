@@ -1,4 +1,15 @@
-import { BookOpen, Star, Zap, Layers, Crown, Lightbulb, Moon, Languages, Calculator, HeartHandshake, Palette, FolderOpen, Globe, Scroll, Heart, Scale, HandHelping, FileText, Brush, Users, Sun, Shield, Clock, Image, Scissors, Shapes, Microscope, Type, AudioLines, Baseline, Pilcrow, MessageSquare, CalendarRange, BrainCircuit, ClipboardList, LayoutTemplate, Files, Map, Landmark, Compass, Activity, PenTool, LayoutGrid, HeartPulse, Sprout, Smile, Feather, Mic, Sparkles, Gamepad2, Speaker, Droplets, Fingerprint, Apple, Eye, Wind, RefreshCw } from 'lucide-react';
+
+
+
+
+
+
+
+
+
+
+
+import { BookOpen, Star, Zap, Layers, Crown, Lightbulb, Moon, Languages, Calculator, HeartHandshake, Palette, FolderOpen, Globe, Scroll, Heart, Scale, HandHelping, FileText, Brush, Users, Sun, Shield, Clock, Image, Scissors, Shapes, Microscope, Type, AudioLines, Baseline, Pilcrow, MessageSquare, CalendarRange, BrainCircuit, ClipboardList, LayoutTemplate, Files, Map, Landmark, Compass, Activity, PenTool, LayoutGrid, HeartPulse, Sprout, Smile, Feather, Mic, Sparkles, Gamepad2, Speaker, Droplets, Fingerprint, Apple, Eye, Wind, RefreshCw, LifeBuoy } from 'lucide-react';
 import { LevelData, SubjectData, ResourceData, ModuleData, LessonData, TeacherItem } from './types';
 
 // Helper icon for placeholder lessons
@@ -188,8 +199,8 @@ export const RESOURCES: ResourceData[] = [
   { id: 102, levelId: 1, subjectId: 1, title: "في رحاب التربية الإسلامية", type: "كتاب التلميذ", colorClass: "bg-teal-600" },
   { id: 103, levelId: 1, subjectId: 1, title: "المفيد في التربية الإسلامية", type: "كتاب التلميذ", colorClass: "bg-green-600" },
   { id: 104, levelId: 1, subjectId: 1, title: "الواضح في التربية الإسلامية", type: "كتاب التلميذ", colorClass: "bg-lime-600" },
-  { id: 201, levelId: 1, subjectId: 2, title: "المفيد في اللغة العربية", type: "كتاب التلميذ", colorClass: "bg-amber-600" },
-  { id: 141, levelId: 1, subjectId: 4, title: "المفيد في الرياضيات", type: "كتاب التلميذ", colorClass: "bg-rose-600" },
+  { id: 201, levelId: 1, subjectId: 2, title: "عالم اللغة العربية", type: "كتاب التلميذ", colorClass: "bg-amber-600" },
+  { id: 141, levelId: 1, subjectId: 4, title: "احترف الرياضيات", type: "كتاب التلميذ", colorClass: "bg-rose-600" },
   { id: 131, levelId: 1, subjectId: 3, title: "Le Français - Niveau 1", type: "Manuel de l'élève", colorClass: "bg-indigo-600" },
   { id: 901, levelId: 1, subjectId: 9, title: "فضاء النشاط العلمي", type: "كتاب التلميذ", colorClass: "bg-lime-600" },
   { id: 902, levelId: 1, subjectId: 9, title: "الواضح في النشاط العلمي", type: "كتاب التلميذ", colorClass: "bg-emerald-600" },
@@ -202,6 +213,9 @@ export const RESOURCES: ResourceData[] = [
   { id: 211, levelId: 2, subjectId: 1, title: "مرشدي في التربية الإسلامية", type: "كتاب التلميذ", colorClass: "bg-emerald-600" },
   { id: 212, levelId: 2, subjectId: 1, title: "في رحاب التربية الإسلامية", type: "كتاب التلميذ", colorClass: "bg-teal-600" },
   { id: 213, levelId: 2, subjectId: 1, title: "الممتاز في التربية الإسلامية", type: "كتاب التلميذ", colorClass: "bg-lime-600" },
+  { id: 202, levelId: 2, subjectId: 2, title: "في رحاب اللغة العربية", type: "كتاب التلميذ", colorClass: "bg-amber-600" },
+  { id: 203, levelId: 2, subjectId: 2, title: "كتابي في اللغة العربية", type: "كتاب التلميذ", colorClass: "bg-orange-600" },
+  { id: 204, levelId: 2, subjectId: 2, title: "مرشدي في اللغة العربية", type: "كتاب التلميذ", colorClass: "bg-amber-500" },
   { id: 261, levelId: 2, subjectId: 6, title: "المختار في التربية الفنية", type: "كتاب التلميذ", colorClass: "bg-fuchsia-600" },
   { id: 921, levelId: 2, subjectId: 9, title: "المختار في النشاط العلمي", type: "كتاب التلميذ", colorClass: "bg-lime-600" },
   { id: 922, levelId: 2, subjectId: 9, title: "المفيد في النشاط العلمي", type: "كتاب التلميذ", colorClass: "bg-emerald-600" },
@@ -370,7 +384,7 @@ export const BOOK_MODULES: ModuleData[] = [
 export const TEACHER_SPACE_ITEMS: TeacherItem[] = [
     { id: 1, title: "خطاطات وتوازيع", icon: LayoutTemplate, colorClass: "bg-indigo-500", sideColor: "#4338ca" },
     { id: 2, title: "فروض ومراقبة مستمرة", icon: ClipboardList, colorClass: "bg-rose-500", sideColor: "#be123c" },
-    { id: 3, title: "سجلات الطلاقة", icon: Mic, colorClass: "bg-emerald-500", sideColor: "#047857" },
+    { id: 3, title: "الدعم المؤسساتي", icon: LifeBuoy, colorClass: "bg-emerald-500", sideColor: "#047857" },
     { id: 4, title: "وثائق تربوية", icon: Files, colorClass: "bg-amber-500", sideColor: "#b45309" },
     { id: 5, title: "استعمالات الزمن", icon: CalendarRange, colorClass: "bg-cyan-500", sideColor: "#0e7490" },
     { id: 6, title: "الحياة المدرسية", icon: Smile, colorClass: "bg-violet-500", sideColor: "#7c3aed" }
@@ -395,13 +409,13 @@ export const MODULE_CONTENTS: LessonData[] = [
 
   // --- Islamic Ed Level 1 (Al-Asas 101) ---
   // Quran Module (1011)
-  { id: 101101, moduleId: 1011, title: "سورة الفاتحة", imageUrl: "", downloadUrl: "#", colorClass: "bg-emerald-500" },
-  { id: 101102, moduleId: 1011, title: "سورة التين", imageUrl: "", downloadUrl: "#", colorClass: "bg-emerald-500" },
+  { id: 101101, moduleId: 1011, title: "سورة الفاتحة", imageUrl: "", downloadUrl: "https://docs.google.com/presentation/d/1RvfZnkUDKzjbGwXUAXZpRnkRZo7ZC8i3/edit", colorClass: "bg-emerald-500" },
+  { id: 101102, moduleId: 1011, title: "سورة التين", imageUrl: "", downloadUrl: "https://docs.google.com/presentation/d/16ip_Svn4fvyxUNjsLsZiTNhsFsFUN0ar/edit?usp=drive_link&ouid=113679199324333167836&rtpof=true&sd=true", colorClass: "bg-emerald-500" },
   { id: 101103, moduleId: 1011, title: "سورة قريش", imageUrl: "", downloadUrl: "#", colorClass: "bg-emerald-500" },
-  { id: 101104, moduleId: 1011, title: "سورة الإخلاص", imageUrl: "", downloadUrl: "#", colorClass: "bg-emerald-500" },
-  { id: 101105, moduleId: 1011, title: "سورة الفيل", imageUrl: "", downloadUrl: "#", colorClass: "bg-emerald-500" },
-  { id: 101106, moduleId: 1011, title: "سورة الكافرون", imageUrl: "", downloadUrl: "#", colorClass: "bg-emerald-500" },
-  { id: 101107, moduleId: 1011, title: "سورة الفلق", imageUrl: "", downloadUrl: "#", colorClass: "bg-emerald-500" },
+  { id: 101104, moduleId: 1011, title: "سورة الإخلاص", imageUrl: "", downloadUrl: "https://docs.google.com/presentation/d/1nkEGfWlfLjiuCMPcPFDPWeCFaYISI8iS/edit?rtpof=true&sd=true", colorClass: "bg-emerald-500" },
+  { id: 101105, moduleId: 1011, title: "سورة الفيل", imageUrl: "", downloadUrl: "https://docs.google.com/presentation/d/1bRfPwp6uAv9T6y12cVERekdZj3UNjT5t/edit", colorClass: "bg-emerald-500" },
+  { id: 101106, moduleId: 1011, title: "سورة الكافرون", imageUrl: "", downloadUrl: "https://docs.google.com/presentation/d/1a0QQ8nQVy9Yo3SEqPsIiL-DacJ1ckn4C/edit?rtpof=true&sd=true", colorClass: "bg-emerald-500" },
+  { id: 101107, moduleId: 1011, title: "سورة الفلق", imageUrl: "", downloadUrl: "https://docs.google.com/presentation/d/1FSeTOvbPqFrORlqS7BhDluXOfd7hkuVT/edit?rtpof=true&sd=true", colorClass: "bg-emerald-500" },
   { id: 101108, moduleId: 1011, title: "سورة الناس", imageUrl: "", downloadUrl: "#", colorClass: "bg-emerald-500" },
   { id: 101109, moduleId: 1011, title: "سورة القدر", imageUrl: "", downloadUrl: "#", colorClass: "bg-emerald-500" },
   { id: 101110, moduleId: 1011, title: "سورة الضحى", imageUrl: "", downloadUrl: "#", colorClass: "bg-emerald-500" },
@@ -417,8 +431,8 @@ export const MODULE_CONTENTS: LessonData[] = [
   { id: 10127, moduleId: 1012, title: "دعم عام", imageUrl: "", downloadUrl: "#", colorClass: "bg-violet-500" },
 
   // Iqtida Module (1013) - Al-Asas Level 1
-  { id: 10131, moduleId: 1013, title: "محمد نبيي", imageUrl: "", downloadUrl: "#", colorClass: "bg-indigo-500" },
-  { id: 10132, moduleId: 1013, title: "مولد الرسول صلى الله عليه وسلم", imageUrl: "", downloadUrl: "#", colorClass: "bg-indigo-500" },
+  { id: 10131, moduleId: 1013, title: "محمد نبيي", imageUrl: "", downloadUrl: "https://drive.google.com/file/d/1HAmQlRYKYeoJ146XzAIFRhsTCDbcz9mA/view?usp=drive_link", colorClass: "bg-indigo-500" },
+  { id: 10132, moduleId: 1013, title: "مولد الرسول صلى الله عليه وسلم", imageUrl: "", downloadUrl: "https://docs.google.com/presentation/d/1tSjglq3VklB6nrgcScAvRSe3xOTn2ZFA/edit?usp=drive_link&ouid=113679199324333167836&rtpof=true&sd=true", colorClass: "bg-indigo-500" },
   { id: 10133, moduleId: 1013, title: "مولد الرسول (ص) : قصة الفيل", imageUrl: "", downloadUrl: "#", colorClass: "bg-indigo-500" },
   { id: 10134, moduleId: 1013, title: "رضاعة الرسول صلى الله عليه وسلم", imageUrl: "", downloadUrl: "#", colorClass: "bg-indigo-500" },
   { id: 10135, moduleId: 1013, title: "يتم الرسول صلى الله عليه وسلم وكفالته", imageUrl: "", downloadUrl: "#", colorClass: "bg-indigo-500" },
@@ -426,7 +440,7 @@ export const MODULE_CONTENTS: LessonData[] = [
   { id: 10137, moduleId: 1013, title: "دعم عام", imageUrl: "", downloadUrl: "#", colorClass: "bg-indigo-500" },
 
   // Istijaba Module (1014) - Al-Asas Level 1
-  { id: 10141, moduleId: 1014, title: "أعبد الله على هدى رسول الله (ص)", imageUrl: "", downloadUrl: "#", colorClass: "bg-amber-500" },
+  { id: 10141, moduleId: 1014, title: "أعبد الله على هدى رسول الله (ص)", imageUrl: "", downloadUrl: "https://docs.google.com/presentation/d/1_iZh8DLG4HX7l6p0-wNfax7AyodgW4oZ/edit?rtpof=true&sd=true", colorClass: "bg-amber-500" },
   { id: 10142, moduleId: 1014, title: "أستعد للوضوء", imageUrl: "", downloadUrl: "#", colorClass: "bg-amber-500" },
   { id: 10143, moduleId: 1014, title: "أتوضأ عمليا", imageUrl: "", downloadUrl: "#", colorClass: "bg-amber-500" },
   { id: 10144, moduleId: 1014, title: "دعم عام", imageUrl: "", downloadUrl: "#", colorClass: "bg-amber-500" },
